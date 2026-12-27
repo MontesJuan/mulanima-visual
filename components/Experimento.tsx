@@ -4,6 +4,10 @@ import { Volume2, VolumeX } from "lucide-react";
 
 interface Props { src: string; poster: string; ancho: number; alto: number; titulo: string; detalle: string }
 
+/** Los controles del navegador, sólo si no deja arrancar solo. Que lo corte un scroll rápido no es una falla. */
+const reproducir = (v: HTMLVideoElement) =>
+  v.play().catch((e: DOMException) => { if (e.name === "NotAllowedError") v.controls = true; });
+
 export function Experimento({ src, poster, ancho, alto, titulo, detalle }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [mudo, setMudo] = useState(true);
@@ -13,7 +17,7 @@ export function Experimento({ src, poster, ancho, alto, titulo, detalle }: Props
     const v = ref.current!;
     v.muted = true;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.controls = true; return; }
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }, { threshold: 0.3 });
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) reproducir(v); else v.pause(); }, { threshold: 0.3 });
     o.observe(v);
     return () => o.disconnect();
   }, []);
@@ -22,7 +26,7 @@ export function Experimento({ src, poster, ancho, alto, titulo, detalle }: Props
     const v = ref.current!;
     if (v.muted) document.querySelectorAll<HTMLVideoElement>(".pareja video").forEach((otro) => { otro.muted = true; });
     v.muted = !mudo;
-    if (!v.muted) v.play().catch(() => { v.controls = true; });
+    if (!v.muted) reproducir(v);
   };
 
   return (

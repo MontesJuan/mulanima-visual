@@ -23,6 +23,8 @@ export function Apertura({ children }: { children: React.ReactNode }) {
   const [lista, setLista] = useState(false);
 
   useEffect(() => {
+    // Se guarda acá: al cambiar de página React vacía la ref antes de cortar el último cuadro.
+    const seccion = caja.current!;
     const c = lienzo.current!, ctx = c.getContext("2d")!;
     const movil = matchMedia("(max-width: 767px)").matches;
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +34,7 @@ export function Apertura({ children }: { children: React.ReactNode }) {
 
     const dibujar = () => {
       pedido = 0;
-      const r = caja.current!.getBoundingClientRect();
+      const r = seccion.getBoundingClientRect();
       const p = quieto ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight) / 0.88));
       const meta = Math.round(p * (n - 1));
       let i = -1;
