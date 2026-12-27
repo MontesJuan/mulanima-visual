@@ -141,6 +141,12 @@ body:has(dialog[open]) { overflow: hidden; }
 .pareja { display: flex; gap: 2px; }
 .pareja figure { min-width: 0; }
 .pareja video { width: 100%; height: auto; display: block; background: #171615; }
+.pantalla { position: relative; }
+.sonido {
+  position: absolute; top: 0.75rem; right: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem;
+  padding: 0 0.95rem; background: rgb(11 11 10 / 0.78); color: var(--hueso); font-size: 0.9375rem; font-weight: 550; transition: background-color 0.25s, color 0.25s;
+}
+.sonido:hover { background: var(--hueso); color: var(--negro); }
 .retrato { position: relative; }
 .retrato > img { width: 100%; height: min(100svh, 57vw); object-fit: cover; object-position: 50% 25%; }
 .retrato > .margen { position: absolute; inset: auto 0 0; display: grid; justify-items: start; gap: 1.25rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
