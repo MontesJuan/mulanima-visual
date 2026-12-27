@@ -48,7 +48,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .barra::before {
   content: ""; position: absolute; inset: 0 0 -2.5rem; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.35s;
-  background: linear-gradient(rgb(11 11 10 / 0.72), rgb(11 11 10 / 0));
+  background: linear-gradient(rgb(11 11 10 / 0.86), rgb(11 11 10 / 0));
 }
 .barra[data-tono="negro"] { color: var(--hueso); }
 .barra[data-tono="negro"]::before { opacity: 1; }

@@ -47,8 +47,8 @@ export const sierra: Trabajo = {
 
 export const otros: Trabajo[] = [
   { titulo: "Respira Calingasta", cliente: "Turismo y Cultura Calingasta", anio: 2025, credito: MULANIMA, video: "PdCeILhVRiw", tapa: respira },
-  { titulo: "Revelaciones", cliente: "Fiesta Nacional del Sol", anio: 2019, credito: JUAN, video: "EOzlEaMJP8k", tapa: revelaciones, foco: "50% 60%" },
-  { titulo: "El calor de\u00a0lo\u00a0nuestro", cliente: "Fiesta Nacional del Sol", anio: 2019, credito: MULANIMA, video: "E3gi4P9OM4U", tapa: elCalor, foco: "50% 30%" },
+  { titulo: "Revelaciones", cliente: "Fiesta Nacional del\u00a0Sol", anio: 2019, credito: JUAN, video: "EOzlEaMJP8k", tapa: revelaciones, foco: "50% 60%" },
+  { titulo: "El calor de\u00a0lo\u00a0nuestro", cliente: "Fiesta Nacional del\u00a0Sol", anio: 2019, credito: MULANIMA, video: "E3gi4P9OM4U", tapa: elCalor, foco: "50% 30%" },
   { titulo: "La ola", cliente: "Asap Crew", anio: 2019, credito: MULANIMA, video: "7XJeKOf9hbI", tapa: laOla, foco: "50% 30%" },
   { titulo: "Fulgor", cliente: "Algar", anio: 2018, credito: MULANIMA, video: "sppWe5Vx3fk", tapa: fulgor },
   { titulo: "Pequeño mago", cliente: "Servicios Sociales", anio: 2016, credito: MULANIMA, video: "EEdz7NJqCrE", tapa: pequenoMago, foco: "50% 35%" },
